@@ -42,7 +42,7 @@
 </header>
 <main>
   <h1>Saunas by city</h1>
-  <p>Each dot marks a town or district. Select a dot or place name to explore. Follow the listing for directions and current availability.</p>
+  <p>Select a dot to see all listings at that town or district point. Nearby places can share a dot. Follow the listing for directions and current availability.</p>
   <noscript>Enable JavaScript to explore the map or open the CSV in a spreadsheet.</noscript>
   <div id="notice" role="status">Choose saunas.geojson from the data folder to start.</div>
   <div id="explorer" hidden>
@@ -268,10 +268,12 @@ function render(selected = "") {
   for (const s of listings) {
     if (!s.search.includes(term) || (country.value && country.value !== s.country_code) ||
         (type.value && type.value !== s.type) || !matches(s)) continue;
-    if (!cities.has(s.place)) cities.set(s.place, {rows: [], point: null});
-    const group = cities.get(s.place);
+    // Several directory names can refer to one town or district point.
+    const key = s.point ? s.point.join(",") : "list:" + s.place;
+    if (!cities.has(key)) cities.set(key, {rows: [], point: s.point, names: new Set()});
+    const group = cities.get(key);
     group.rows.push(s);
-    group.point ??= s.point;
+    group.names.add(s.place);
   }
   const plotted = [...cities.values()].filter(group => group.point);
   const xs = plotted.map(group => group.point[0]), ys = plotted.map(group => group.point[1]);
@@ -285,34 +287,37 @@ function render(selected = "") {
   points.replaceChildren();
   results.replaceChildren();
   back.hidden = !selected;
-  for (const [place, {point, rows}] of cities) {
+  let selectedName = "";
+  for (const [key, {point, rows, names}] of cities) {
+    const place = [...names].join(" / ");
+    if (key === selected) selectedName = place;
     const choose = () => {
-      render(place === selected ? "" : place);
-      (place === selected ? query : back).focus();
+      render(key === selected ? "" : key);
+      (key === selected ? query : back).focus();
     };
     if (point) {
       const dot = document.createElementNS(map.namespaceURI, "circle");
       dot.setAttribute("cx", point[0]);
       dot.setAttribute("cy", point[1]);
       dot.dataset.radius = 4 + Math.min(6, Math.log2(rows.length));
-      dot.classList.toggle("selected", place === selected);
+      dot.classList.toggle("selected", key === selected);
       const title = document.createElementNS(map.namespaceURI, "title");
       title.textContent = place + " · " + rows.length;
       dot.append(title);
       dot.addEventListener("click", choose);
       points.append(dot);
     }
-    if (selected && place !== selected) continue;
+    if (selected && key !== selected) continue;
     const section = element("section", ""), heading = element("h2", ""), list = element("ul", "");
     const button = element("button", place + " (" + rows.length + ")");
-    button.setAttribute("aria-pressed", String(place === selected));
+    button.setAttribute("aria-pressed", String(key === selected));
     button.onclick = choose;
     heading.append(button);
     for (const row of rows) {
       count++;
       const item = element("li", ""), link = element("a", row.name);
       link.href = row.url.href;
-      const details = [display(row.type), row.access === "external-booking" ? "External booking" : row.access, ...heat(row).filter(t=>typeof t==="string").map(display),
+      const details = [names.size > 1 && row.place, display(row.type), row.access === "external-booking" ? "External booking" : row.access, ...heat(row).filter(t=>typeof t==="string").map(display),
         options(row).includes("dedicated") && "Dedicated plunge",
         natural(row) && "Natural water", !options(row).length && row.cold_plunge === true && "Cold immersion",
         row.cold_plunge_add_on && "Plunge add-on", row.aufguss && "Aufguss", row.timezone];
@@ -327,7 +332,7 @@ function render(selected = "") {
   }
   if (plotted.length) scaleDots();
   byId("summary").textContent = count
-    ? count + (count === 1 ? " listing" : " listings") + (selected ? " in " + selected : " across " + cities.size + (cities.size === 1 ? " city" : " cities")) + (missing ? " · " + missing + " list only" : "")
+    ? count + (count === 1 ? " listing" : " listings") + (selected ? " in " + selectedName : " across " + cities.size + (cities.size === 1 ? " area" : " areas")) + (missing ? " · " + missing + " list only" : "")
     : "No listings match. Try another city or reset the filters.";
 }
 
