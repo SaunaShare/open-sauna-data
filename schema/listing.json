@@ -1,0 +1,312 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SaunaShare open directory listing",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "slug",
+    "name",
+    "city",
+    "region",
+    "country_code",
+    "kind",
+    "type",
+    "access",
+    "cold_plunge",
+    "confirmed_on",
+    "latitude",
+    "longitude",
+    "saunashare_url",
+    "lockers",
+    "showers",
+    "changing_rooms",
+    "hot_pool",
+    "steam_room",
+    "guided_rituals",
+    "cool_down_deck",
+    "aufguss",
+    "infrared_sauna",
+    "heat_sources",
+    "room_types",
+    "cold_plunge_types",
+    "cold_plunge_add_on",
+    "geonames_id",
+    "timezone",
+    "location_basis"
+  ],
+  "properties": {
+    "slug": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "city": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "region": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "country_code": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "pattern": "^[A-Z]{2}$"
+    },
+    "kind": {
+      "const": "visit"
+    },
+    "type": {
+      "enum": [
+        "community-sauna",
+        "hotel-spa",
+        "mobile-rental",
+        "public-bathhouse",
+        "sauna-studio"
+      ]
+    },
+    "access": {
+      "enum": [
+        "external-booking",
+        "reservation",
+        "walk-in",
+        "hotel-guests"
+      ]
+    },
+    "cold_plunge": {
+      "enum": [
+        true,
+        null
+      ],
+      "description": "True when documented. Null means unknown."
+    },
+    "confirmed_on": {
+      "type": "string",
+      "format": "date",
+      "description": "Date SaunaShare last confirmed the listing."
+    },
+    "latitude": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": -90,
+      "maximum": 90,
+      "description": "Representative town point in WGS84, rounded to three decimal places."
+    },
+    "longitude": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": -180,
+      "maximum": 180,
+      "description": "Representative town point in WGS84, rounded to three decimal places."
+    },
+    "saunashare_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://saunashare\\.com/book/[a-z0-9-]+/$"
+    },
+    "lockers": {
+      "enum": [
+        true,
+        null
+      ],
+      "description": "True when documented. Null means unknown."
+    },
+    "showers": {
+      "enum": [
+        true,
+        null
+      ],
+      "description": "True when documented. Null means unknown."
+    },
+    "changing_rooms": {
+      "enum": [
+        true,
+        null
+      ],
+      "description": "True when documented. Null means unknown."
+    },
+    "hot_pool": {
+      "enum": [
+        true,
+        null
+      ],
+      "description": "True when documented. Null means unknown."
+    },
+    "steam_room": {
+      "enum": [
+        true,
+        null
+      ],
+      "description": "True when documented. Null means unknown."
+    },
+    "guided_rituals": {
+      "enum": [
+        true,
+        null
+      ],
+      "description": "True when documented. Null means unknown."
+    },
+    "cool_down_deck": {
+      "enum": [
+        true,
+        null
+      ],
+      "description": "True when documented. Null means unknown."
+    },
+    "aufguss": {
+      "enum": [
+        true,
+        null
+      ],
+      "description": "True when documented. Null means unknown."
+    },
+    "infrared_sauna": {
+      "enum": [
+        true,
+        null
+      ],
+      "description": "True when documented. Null means unknown."
+    },
+    "cold_plunge_add_on": {
+      "enum": [
+        true,
+        null
+      ],
+      "description": "True when documented. Null means unknown."
+    },
+    "heat_sources": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "electric",
+          "gas",
+          "hybrid",
+          "smoke",
+          "wood-fired"
+        ]
+      },
+      "uniqueItems": true,
+      "description": "Only documented values. An empty list means unknown."
+    },
+    "room_types": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "infrared",
+          "steam"
+        ]
+      },
+      "uniqueItems": true,
+      "description": "Only documented values. An empty list means unknown."
+    },
+    "cold_plunge_types": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "dedicated",
+          "lake",
+          "other-natural",
+          "river",
+          "sea"
+        ]
+      },
+      "uniqueItems": true,
+      "description": "Only documented values. An empty list means unknown."
+    },
+    "geonames_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[1-9][0-9]{0,10}$"
+    },
+    "timezone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Za-z_]+(/[A-Za-z_0-9+-]+){1,2}$"
+    },
+    "location_basis": {
+      "enum": [
+        "exact",
+        "alternate",
+        "short",
+        "parent",
+        "locality",
+        "municipality",
+        null
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "latitude": {
+          "type": "null"
+        },
+        "longitude": {
+          "type": "null"
+        },
+        "geonames_id": {
+          "type": "null"
+        },
+        "timezone": {
+          "type": "null"
+        },
+        "location_basis": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "geonames_id": {
+          "type": "string"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "location_basis": {
+          "type": "string"
+        }
+      }
+    }
+  ],
+  "if": {
+    "properties": {
+      "cold_plunge": {
+        "type": "null"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "cold_plunge_types": {
+        "maxItems": 0
+      },
+      "cold_plunge_add_on": {
+        "type": "null"
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+slug,name,city,region,country_code,kind,type,access,cold_plunge,confirmed_on,latitude,longitude,saunashare_url,lockers,showers,changing_rooms,hot_pool,steam_room,guided_rituals,cool_down_deck,aufguss,infrared_sauna,heat_sources,room_types,cold_plunge_types,cold_plunge_add_on,geonames_id,timezone,location_basis
+pulse-therme-bansko,Pulse Therme Bansko,Bansko,Blagoevgrad Province,BG,visit,hotel-spa,reservation,true,2026-12-29,41.836,23.487,https://saunashare.com/book/pulse-therme-bansko/,true,true,true,true,true,true,,,true,,infrared,dedicated,,733462,Europe/Sofia,exact

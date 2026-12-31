@@ -1,0 +1,2 @@
+slug,name,city,region,country_code,kind,type,access,cold_plunge,confirmed_on,latitude,longitude,saunashare_url,lockers,showers,changing_rooms,hot_pool,steam_room,guided_rituals,cool_down_deck,aufguss,infrared_sauna,heat_sources,room_types,cold_plunge_types,cold_plunge_add_on,geonames_id,timezone,location_basis
+blue-lagoon,Blue Lagoon,Grindavík,Iceland,IS,visit,public-bathhouse,reservation,,2026-12-29,63.838,-22.439,https://saunashare.com/book/blue-lagoon/,true,true,true,,,,,,,electric,,,,3416888,Atlantic/Reykjavik,exact

@@ -1,0 +1,2 @@
+slug,name,city,region,country_code,kind,type,access,cold_plunge,confirmed_on,latitude,longitude,saunashare_url,lockers,showers,changing_rooms,hot_pool,steam_room,guided_rituals,cool_down_deck,aufguss,infrared_sauna,heat_sources,room_types,cold_plunge_types,cold_plunge_add_on,geonames_id,timezone,location_basis
+therme-bucharest,Therme Bucharest,Balotești,Ilfov County,RO,visit,public-bathhouse,reservation,,2026-12-29,44.617,26.117,https://saunashare.com/book/therme-bucharest/,true,true,true,true,,true,,,,,,,,685590,Europe/Bucharest,exact

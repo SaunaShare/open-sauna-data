@@ -1,0 +1,8 @@
+slug,name,city,region,country_code,kind,type,access,cold_plunge,confirmed_on,latitude,longitude,saunashare_url,lockers,showers,changing_rooms,hot_pool,steam_room,guided_rituals,cool_down_deck,aufguss,infrared_sauna,heat_sources,room_types,cold_plunge_types,cold_plunge_add_on,geonames_id,timezone,location_basis
+farris-bad-larvik,Farris Bad,Larvik,Vestfold,NO,visit,hotel-spa,reservation,true,2026-12-29,59.053,10.035,https://saunashare.com/book/farris-bad-larvik/,true,,true,true,true,true,,true,,,,dedicated|sea,,3148129,Europe/Oslo,exact
+fjordsauna-aurland,FjordSauna Aurland,Aurland,Vestland,NO,visit,public-bathhouse,walk-in,,2026-12-29,,,https://saunashare.com/book/fjordsauna-aurland/,,true,true,,,true,,true,,,,,,,,
+fjordsauna-flam,FjordSauna Flåm,Flåm,Vestland,NO,visit,public-bathhouse,reservation,,2026-12-29,,,https://saunashare.com/book/fjordsauna-flam/,,true,true,,,true,,true,,,,,,,,
+saga-sauna-iglucraft-inderoy,Saga Sauna,Inderøy,Trøndelag,NO,visit,community-sauna,reservation,true,2026-12-29,,,https://saunashare.com/book/saga-sauna-iglucraft-inderoy/,,true,true,,,,,,,electric,,sea,,,,
+skarungen-spa-lofoten,Skårungen Spa,Kabelvåg,Nordland,NO,visit,hotel-spa,reservation,true,2026-12-29,68.211,14.476,https://saunashare.com/book/skarungen-spa-lofoten/,,true,true,true,,,true,,,,,sea,,3150639,Europe/Oslo,exact
+trosten-sauna-thermory-oslo,Trosten Sauna,Oslo,Norway,NO,visit,community-sauna,reservation,true,2026-12-29,59.913,10.746,https://saunashare.com/book/trosten-sauna-thermory-oslo/,,true,true,,,,true,,,,,sea,,3143244,Europe/Oslo,exact
+velvangbadstua-skatval,Velvangbadstua,Skatval,Norway,NO,visit,community-sauna,reservation,,2026-12-29,,,https://saunashare.com/book/velvangbadstua-skatval/,,true,true,,,,,,,electric,,,,,,
